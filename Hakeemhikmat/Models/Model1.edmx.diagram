@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3f848e39eb6a4d7ca4faee46b89e0478" Name="Diagram1">
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Disease" Width="1.5" PointX="8.25" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Hakeem" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Ingredient" Width="1.5" PointX="3" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.NuskhaDisease" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.NuskhaIngredient" Width="1.5" PointX="5.25" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.NuskhaStep" Width="1.5" PointX="5.25" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Order_Detail" Width="1.5" PointX="10.5" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Order" Width="1.5" PointX="3" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.PatientDisease" Width="1.5" PointX="10.5" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Product_Disease" Width="1.5" PointX="10.5" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.ProductImage" Width="1.5" PointX="10.5" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Rate" Width="1.5" PointX="5.25" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.User" Width="1.5" PointX="0.75" PointY="11.25" IsExpanded="true" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__PatientDi__disea__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Product_D__disea__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Hakeem__hakeem_i__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__NuskhaIng__ingre__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK_NuskhaDisease_NuskhaDisease" ManuallyRouted="false" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Order_Det__order__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Orders__user_id__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Rate__user_id__5CD6CB2B" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Productrating" Width="1.5" PointX="13.5" PointY="11.75" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Usage" Width="1.5" PointX="5.25" PointY="18" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK_Productrating_Users" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Nuskha" Width="1.5" PointX="3" PointY="18.375" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Nuskha__hakeem_i__6383C8BA" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__NuskhaIng__nuskh__6C190EBB" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Rate__nuskha_id__6FE99F9F" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK_NuskhaSteps_NuskhaSteps" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK_Usages_Nuskha" />
+        <EntityTypeShape EntityType="HakeemhikmatAppModel.Product" Width="1.5" PointX="8.25" PointY="14.5" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK_Product_Nuskha" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Order_Det__produ__5535A963" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Product__hakeem___5165187F" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__Product_D__produ__5AEE82B9" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK__ProductIm__produ__5441852A" />
+        <AssociationConnector Association="HakeemhikmatAppModel.FK_Productrating_Product" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
