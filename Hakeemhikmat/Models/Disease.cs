@@ -19,6 +19,7 @@ namespace Hakeemhikmat.Models
         {
             this.PatientDiseases = new HashSet<PatientDisease>();
             this.Product_Disease = new HashSet<Product_Disease>();
+            this.DiseaseRecs = new HashSet<DiseaseRec>();
         }
     
         public int id { get; set; }
@@ -29,5 +30,7 @@ namespace Hakeemhikmat.Models
         public virtual ICollection<PatientDisease> PatientDiseases { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Product_Disease> Product_Disease { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DiseaseRec> DiseaseRecs { get; set; }
     }
 }

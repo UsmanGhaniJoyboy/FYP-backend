@@ -17,12 +17,15 @@ namespace Hakeemhikmat.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public User()
         {
+            this.DiseaseRecs = new HashSet<DiseaseRec>();
             this.Hakeems = new HashSet<Hakeem>();
+            this.Hakeemrates = new HashSet<Hakeemrate>();
+            this.Ingredient_Rating = new HashSet<Ingredient_Rating>();
+            this.NuskhaIngredients = new HashSet<NuskhaIngredient>();
             this.Orders = new HashSet<Order>();
-            this.Rates = new HashSet<Rate>();
-            this.Productratings = new HashSet<Productrating>();
-            this.Nuskhas = new HashSet<Nuskha>();
             this.Products = new HashSet<Product>();
+            this.Productratings = new HashSet<Productrating>();
+            this.Rates = new HashSet<Rate>();
         }
     
         public int id { get; set; }
@@ -30,18 +33,25 @@ namespace Hakeemhikmat.Models
         public string email { get; set; }
         public string password { get; set; }
         public string rol { get; set; }
+        public string Diseases { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DiseaseRec> DiseaseRecs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Hakeem> Hakeems { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Hakeemrate> Hakeemrates { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Ingredient_Rating> Ingredient_Rating { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<NuskhaIngredient> NuskhaIngredients { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Order> Orders { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Rate> Rates { get; set; }
+        public virtual ICollection<Product> Products { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Productrating> Productratings { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Nuskha> Nuskhas { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Product> Products { get; set; }
+        public virtual ICollection<Rate> Rates { get; set; }
     }
 }

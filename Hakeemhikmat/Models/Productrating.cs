@@ -19,7 +19,7 @@ namespace Hakeemhikmat.Models
         public Nullable<int> productid { get; set; }
         public Nullable<int> userid { get; set; }
     
-        public virtual User User { get; set; }
         public virtual Product Product { get; set; }
+        public virtual User User { get; set; }
     }
 }

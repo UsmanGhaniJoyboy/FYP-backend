@@ -19,8 +19,12 @@ namespace Hakeemhikmat.Models
         public Nullable<int> ingredient_id { get; set; }
         public Nullable<int> quanity { get; set; }
         public string unit { get; set; }
+        public Nullable<int> user_id { get; set; }
     
         public virtual Ingredient Ingredient { get; set; }
         public virtual Nuskha Nuskha { get; set; }
+        public virtual NuskhaIngredient NuskhaIngredient1 { get; set; }
+        public virtual NuskhaIngredient NuskhaIngredient2 { get; set; }
+        public virtual User User { get; set; }
     }
 }

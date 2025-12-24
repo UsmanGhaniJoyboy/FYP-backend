@@ -13,10 +13,10 @@ namespace Hakeemhikmat.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class HakeemhikmatAppEntities3 : DbContext
+    public partial class HakeemhikmatAppEntities4 : DbContext
     {
-        public HakeemhikmatAppEntities3()
-            : base("name=HakeemhikmatAppEntities3")
+        public HakeemhikmatAppEntities4()
+            : base("name=HakeemhikmatAppEntities4")
         {
         }
     
@@ -26,21 +26,28 @@ namespace Hakeemhikmat.Models
         }
     
         public virtual DbSet<Disease> Diseases { get; set; }
+        public virtual DbSet<DiseaseRec> DiseaseRecs { get; set; }
         public virtual DbSet<Hakeem> Hakeems { get; set; }
+        public virtual DbSet<Hakeem_AverageRate> Hakeem_AverageRate { get; set; }
+        public virtual DbSet<Hakeemrate> Hakeemrates { get; set; }
         public virtual DbSet<Ingredient> Ingredients { get; set; }
+        public virtual DbSet<Ingredient_Rating> Ingredient_Rating { get; set; }
+        public virtual DbSet<Nuskha> Nuskhas { get; set; }
         public virtual DbSet<NuskhaDisease> NuskhaDiseases { get; set; }
         public virtual DbSet<NuskhaIngredient> NuskhaIngredients { get; set; }
         public virtual DbSet<NuskhaStep> NuskhaSteps { get; set; }
         public virtual DbSet<Order_Detail> Order_Detail { get; set; }
         public virtual DbSet<Order> Orders { get; set; }
         public virtual DbSet<PatientDisease> PatientDiseases { get; set; }
+        public virtual DbSet<Perhaiz> Perhaizs { get; set; }
+        public virtual DbSet<perhaizNuskha> perhaizNuskhas { get; set; }
+        public virtual DbSet<Product> Products { get; set; }
         public virtual DbSet<Product_Disease> Product_Disease { get; set; }
         public virtual DbSet<ProductImage> ProductImages { get; set; }
-        public virtual DbSet<Rate> Rates { get; set; }
-        public virtual DbSet<User> Users { get; set; }
         public virtual DbSet<Productrating> Productratings { get; set; }
+        public virtual DbSet<Rate> Rates { get; set; }
+        public virtual DbSet<sysdiagram> sysdiagrams { get; set; }
         public virtual DbSet<Usage> Usages { get; set; }
-        public virtual DbSet<Nuskha> Nuskhas { get; set; }
-        public virtual DbSet<Product> Products { get; set; }
+        public virtual DbSet<User> Users { get; set; }
     }
 }

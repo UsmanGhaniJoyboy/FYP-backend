@@ -15,9 +15,9 @@ namespace Hakeemhikmat.Controllers
     [EnableCors(origins: "*", headers: "*", methods: "*")]
     public class UsersController : ApiController
     {
-        HakeemhikmatAppEntities3 db = new HakeemhikmatAppEntities3();
+        HakeemhikmatAppEntities4 db = new HakeemhikmatAppEntities4();
 
-        
+
 
         //[HttpGet]
         //public IHttpActionResult Login(s)
@@ -49,26 +49,35 @@ namespace Hakeemhikmat.Controllers
         {
             try
             {
-                var use = db.Users.FirstOrDefault(s => s.email == data.email
-                );
-                if (use == null)
+                var existingUser = db.Users.FirstOrDefault(s => s.email == data.email);
+                if (existingUser == null)
                 {
                     db.Users.Add(data);
                     db.SaveChanges();
-                    return Request.CreateResponse("data entered");
+
+                    // Verify that rol is being correctly received and used
+                    Console.WriteLine("Received rol: " + data.rol);
+
+                    if (data.rol == "Hakeem")
+                    {
+                        db.Hakeems.Add(new Hakeem { hakeem_id = data.id });
+                        db.SaveChanges();
+                    }
+
+                    return Request.CreateResponse(HttpStatusCode.OK, "data entered");
                 }
                 else
                 {
-                    return Request.CreateResponse("email is in use");
+                    return Request.CreateResponse(HttpStatusCode.Conflict, "email is in use");
                 }
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(ex.Message);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
-
-
         }
+
+
         [HttpGet]
         public HttpResponseMessage userexist(string emails)
         {
@@ -106,6 +115,9 @@ namespace Hakeemhikmat.Controllers
                 {
                     b.id,
                     b.name,
+                    b.email,
+                    b.rol,
+                    b.password
                 
                 });
                 if (group == null)
@@ -167,7 +179,7 @@ namespace Hakeemhikmat.Controllers
         }
 
         [HttpPost]
-        public HttpResponseMessage UuserSignup()
+        public HttpResponseMessage UserSignup()
         {
             try
             {
@@ -179,7 +191,7 @@ namespace Hakeemhikmat.Controllers
 
                 string requestedname = request["name"];
 
-                string requestedemail    = request["email"];
+                string requestedemail = request["email"];
 
                 string requestedpassword = request["password"];
 
@@ -208,7 +220,14 @@ namespace Hakeemhikmat.Controllers
                 };
                 db.Users.Add(newuser);
                 db.SaveChanges();
-                return Request.CreateResponse(HttpStatusCode.OK,newuser.id);
+
+                if (newuser.rol == "Hakeem")
+                {
+
+                    db.Hakeems.Add(new Hakeem { hakeem_id = newuser.id });
+                    db.SaveChanges();
+                }
+                return Request.CreateResponse(HttpStatusCode.OK, newuser.id);
             }
             catch (Exception ex)
             {
@@ -217,6 +236,106 @@ namespace Hakeemhikmat.Controllers
 
 
         }
+
+        [HttpGet]
+        public HttpResponseMessage Login2(string email, string password)
+        {
+            try
+            {
+                // Validate parameters
+                if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+                {
+                    return Request.CreateResponse(HttpStatusCode.BadRequest, "Email or password is empty");
+                }
+
+                // Retrieve user from database
+                var user = db.Users
+                    .Where(u => u.email == email && u.password == password)
+                    .Select(u => new
+                    {
+                        u.id,
+                        u.name,
+                        u.email,
+                        u.password,
+                        u.rol
+                // Include other properties you want to return
+            })
+                    .FirstOrDefault();
+
+                // Check if user exists
+                if (user != null)
+                {
+                    if (user.rol == "Patient")
+                    {
+                        // Check if there are any diseases associated with this patient
+                        var diseaseRecords = db.DiseaseRecs
+                            .Where(dr => dr.userid == user.id)
+                            .Select(dr => dr.diseaseid)
+                            .ToList();
+
+                        if (diseaseRecords.Any())
+                        {
+                            // Retrieve full disease details from Disease table
+                            var diseases = db.Diseases
+                                .Where(d => diseaseRecords.Contains(d.id))
+                                .Select(d => new
+                                {
+                                    d.id,
+                                    d.name,
+                                    d.decription
+                                })
+                                .ToList();
+
+                            // Diseases found, send user to home page with full disease details
+                            return Request.CreateResponse(HttpStatusCode.OK, new
+                            {
+                                user = user,
+                                diseases = diseases, // Send full disease details
+                                redirectPage = "Home"
+                            });
+                        }
+                        else
+                        {
+                            // No diseases found, send user to settingUpPatient page
+                            return Request.CreateResponse(HttpStatusCode.OK, new
+                            {
+                                user = user,
+                                redirectPage = "settingUpPatient"
+                            });
+                        }
+                    }
+                    else if (user.rol == "Hakeem")
+                    {
+                        // User is a hakeem, send to hakeem-specific page
+                        return Request.CreateResponse(HttpStatusCode.OK, new
+                        {
+                            user = user,
+                            redirectPage = "HakeemProfile"
+                        });
+                    }
+                    else
+                    {
+                        // Handle other roles if necessary
+                        return Request.CreateResponse(HttpStatusCode.BadRequest, "Unknown user role");
+                    }
+                }
+                else
+                {
+                    // User not found or incorrect password
+                    return Request.CreateResponse(HttpStatusCode.NotFound, "User not found or incorrect password");
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log the exception for troubleshooting
+                Console.WriteLine("Error: " + ex.Message);
+
+                // Return a generic error response
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "An error occurred while processing your request");
+            }
+        }
+
+
 
 
 

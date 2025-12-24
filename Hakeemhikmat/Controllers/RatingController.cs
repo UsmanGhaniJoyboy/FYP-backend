@@ -14,7 +14,7 @@ namespace Hakeemhikmat.Controllers
     public class RatingController : ApiController
 
     {
-        HakeemhikmatAppEntities3 db = new HakeemhikmatAppEntities3();
+        HakeemhikmatAppEntities4 db = new HakeemhikmatAppEntities4();
         //[HttpPost]
         //public HttpResponseMessage RateNuskha(int nushkaid,int userid,string comment ,int rate)
 

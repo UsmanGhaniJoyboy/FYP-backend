@@ -20,7 +20,7 @@ namespace Hakeemhikmat.Models
         public string comment { get; set; }
         public Nullable<double> rating { get; set; }
     
-        public virtual User User { get; set; }
         public virtual Nuskha Nuskha { get; set; }
+        public virtual User User { get; set; }
     }
 }

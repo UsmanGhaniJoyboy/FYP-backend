@@ -17,6 +17,7 @@ namespace Hakeemhikmat.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Ingredient()
         {
+            this.Ingredient_Rating = new HashSet<Ingredient_Rating>();
             this.NuskhaIngredients = new HashSet<NuskhaIngredient>();
         }
     
@@ -24,6 +25,8 @@ namespace Hakeemhikmat.Models
         public string name { get; set; }
         public string Publicity { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Ingredient_Rating> Ingredient_Rating { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<NuskhaIngredient> NuskhaIngredients { get; set; }
     }

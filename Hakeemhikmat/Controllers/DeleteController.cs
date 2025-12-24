@@ -11,7 +11,7 @@ namespace Hakeemhikmat.Controllers
 {
     public class DeleteController : ApiController
     {
-        HakeemhikmatAppEntities3 db = new HakeemhikmatAppEntities3();
+        HakeemhikmatAppEntities4 db = new HakeemhikmatAppEntities4();
         [HttpPost]
         public HttpResponseMessage DeleteProduct(string name)
         {

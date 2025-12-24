@@ -17,28 +17,38 @@ namespace Hakeemhikmat.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Nuskha()
         {
-            this.NuskhaIngredients = new HashSet<NuskhaIngredient>();
+            this.Hakeem_AverageRate = new HashSet<Hakeem_AverageRate>();
+            this.Ingredient_Rating = new HashSet<Ingredient_Rating>();
             this.Rates = new HashSet<Rate>();
+            this.NuskhaIngredients = new HashSet<NuskhaIngredient>();
             this.NuskhaSteps = new HashSet<NuskhaStep>();
-            this.Usages = new HashSet<Usage>();
+            this.perhaizNuskhas = new HashSet<perhaizNuskha>();
             this.Products = new HashSet<Product>();
+            this.Usages = new HashSet<Usage>();
         }
     
         public int id { get; set; }
         public Nullable<int> hakeem_id { get; set; }
         public string name { get; set; }
         public string publicity { get; set; }
+        public string perhaiz_id { get; set; }
     
-        public virtual User User { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<NuskhaIngredient> NuskhaIngredients { get; set; }
+        public virtual ICollection<Hakeem_AverageRate> Hakeem_AverageRate { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Ingredient_Rating> Ingredient_Rating { get; set; }
+        public virtual Perhaiz Perhaiz { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Rate> Rates { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<NuskhaIngredient> NuskhaIngredients { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<NuskhaStep> NuskhaSteps { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Usage> Usages { get; set; }
+        public virtual ICollection<perhaizNuskha> perhaizNuskhas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Product> Products { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Usage> Usages { get; set; }
     }
 }

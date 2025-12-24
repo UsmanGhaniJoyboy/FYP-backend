@@ -12,7 +12,7 @@ namespace Hakeemhikmat.Controllers
 {
     public class AddproductController : ApiController
     {
-        HakeemhikmatAppEntities3 db = new HakeemhikmatAppEntities3();
+        HakeemhikmatAppEntities4 db = new HakeemhikmatAppEntities4();
          
             [HttpPost]
         public HttpResponseMessage Signup(Product data)

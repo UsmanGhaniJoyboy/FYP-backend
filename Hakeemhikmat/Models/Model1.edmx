@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="HakeemhikmatAppModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="HakeemhikmatAppModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Disease">
           <Key>
             <PropertyRef Name="id" />
@@ -12,6 +12,14 @@
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="varchar(max)" />
           <Property Name="decription" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="DiseaseRec">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="diseaseid" Type="int" />
+          <Property Name="userid" Type="int" />
         </EntityType>
         <EntityType Name="Hakeem">
           <Key>
@@ -21,6 +29,23 @@
           <Property Name="hakeem_id" Type="int" />
           <Property Name="Experiences" Type="varchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="Hakeem_AverageRate">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="hakeem_id" Type="int" />
+          <Property Name="AverageRating" Type="float" />
+        </EntityType>
+        <EntityType Name="Hakeemrate">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" />
+          <Property Name="hakeem_id" Type="int" />
+          <Property Name="rating" Type="int" />
+        </EntityType>
         <EntityType Name="Ingredient">
           <Key>
             <PropertyRef Name="id" />
@@ -28,6 +53,16 @@
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="varchar(max)" />
           <Property Name="Publicity" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Ingredient_Rating">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nuskha_id" Type="int" />
+          <Property Name="ingredient_id" Type="int" />
+          <Property Name="user_id" Type="int" />
+          <Property Name="Rating" Type="int" />
         </EntityType>
         <EntityType Name="Nuskha">
           <Key>
@@ -37,6 +72,7 @@
           <Property Name="hakeem_id" Type="int" />
           <Property Name="name" Type="varchar(max)" />
           <Property Name="publicity" Type="varchar" MaxLength="50" />
+          <Property Name="perhaiz_id" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="NuskhaDisease">
           <Key>
@@ -55,6 +91,7 @@
           <Property Name="ingredient_id" Type="int" />
           <Property Name="quanity" Type="int" />
           <Property Name="unit" Type="varchar" MaxLength="50" />
+          <Property Name="user_id" Type="int" />
         </EntityType>
         <EntityType Name="NuskhaSteps">
           <Key>
@@ -63,7 +100,6 @@
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="steps" Type="varchar(max)" />
           <Property Name="nuskha_id" Type="int" />
-          <Property Name="usage" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Order_Detail">
           <Key>
@@ -91,6 +127,21 @@
           <Property Name="pateintdisease" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="patient_id" Type="int" />
           <Property Name="disease_id" Type="int" />
+        </EntityType>
+        <EntityType Name="Perhaiz">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Perhaiz" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="perhaizNuskha">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="perhaiz_id" Type="int" />
+          <Property Name="nuskha_id" Type="int" />
         </EntityType>
         <EntityType Name="Product">
           <Key>
@@ -139,6 +190,16 @@
           <Property Name="comment" Type="varchar(max)" />
           <Property Name="rating" Type="float" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
         <EntityType Name="Usages">
           <Key>
             <PropertyRef Name="id" />
@@ -156,6 +217,7 @@
           <Property Name="email" Type="varchar(max)" />
           <Property Name="password" Type="varchar(max)" />
           <Property Name="rol" Type="varchar(max)" />
+          <Property Name="Diseases" Type="varchar(max)" />
         </EntityType>
         <Association Name="FK__Hakeem__hakeem_i__4F7CD00D">
           <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
@@ -170,38 +232,14 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK__Nuskha__hakeem_i__6383C8BA">
-          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Perhaiz" Type="Self.Perhaiz" Multiplicity="0..1" />
           <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Users">
-              <PropertyRef Name="id" />
+            <Principal Role="Perhaiz">
+              <PropertyRef Name="Id" />
             </Principal>
             <Dependent Role="Nuskha">
-              <PropertyRef Name="hakeem_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__NuskhaIng__ingre__52593CB8">
-          <End Role="Ingredient" Type="Self.Ingredient" Multiplicity="0..1" />
-          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Ingredient">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="NuskhaIngredient">
-              <PropertyRef Name="ingredient_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__NuskhaIng__nuskh__6C190EBB">
-          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
-          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Nuskha">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="NuskhaIngredient">
-              <PropertyRef Name="nuskha_id" />
+              <PropertyRef Name="perhaiz_id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -325,6 +363,102 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_DiseaseRec_Disease">
+          <End Role="Disease" Type="Self.Disease" Multiplicity="0..1" />
+          <End Role="DiseaseRec" Type="Self.DiseaseRec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disease">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="DiseaseRec">
+              <PropertyRef Name="diseaseid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DiseaseRec_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="DiseaseRec" Type="Self.DiseaseRec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="DiseaseRec">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Hakeem_AverageRate_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="Hakeem_AverageRate" Type="Self.Hakeem_AverageRate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Hakeem_AverageRate">
+              <PropertyRef Name="hakeem_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Hakeemrate_Hakeem">
+          <End Role="Hakeem" Type="Self.Hakeem" Multiplicity="0..1" />
+          <End Role="Hakeemrate" Type="Self.Hakeemrate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hakeem">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Hakeemrate">
+              <PropertyRef Name="hakeem_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Hakeemrate_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Hakeemrate" Type="Self.Hakeemrate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Hakeemrate">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ingredient_Rating_Ingredient">
+          <End Role="Ingredient" Type="Self.Ingredient" Multiplicity="0..1" />
+          <End Role="Ingredient_Rating" Type="Self.Ingredient_Rating" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredient">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ingredient_Rating">
+              <PropertyRef Name="ingredient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ingredient_Rating_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="Ingredient_Rating" Type="Self.Ingredient_Rating" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ingredient_Rating">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ingredient_Rating_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Ingredient_Rating" Type="Self.Ingredient_Rating" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ingredient_Rating">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_NuskhaDisease_NuskhaDisease">
           <End Role="NuskhaDisease" Type="Self.NuskhaDisease" Multiplicity="1" />
           <End Role="NuskhaDisease1" Type="Self.NuskhaDisease" Multiplicity="0..1" />
@@ -337,6 +471,54 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_NuskhaIngredient_Ingredient">
+          <End Role="Ingredient" Type="Self.Ingredient" Multiplicity="0..1" />
+          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredient">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="NuskhaIngredient">
+              <PropertyRef Name="ingredient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NuskhaIngredient_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="NuskhaIngredient">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NuskhaIngredient_NuskhaIngredient">
+          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="1" />
+          <End Role="NuskhaIngredient1" Type="Self.NuskhaIngredient" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="NuskhaIngredient">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="NuskhaIngredient1">
+              <PropertyRef Name="id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NuskhaIngredient_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="NuskhaIngredient">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_NuskhaSteps_NuskhaSteps">
           <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
           <End Role="NuskhaSteps" Type="Self.NuskhaSteps" Multiplicity="*" />
@@ -346,6 +528,30 @@
             </Principal>
             <Dependent Role="NuskhaSteps">
               <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_perhaizNuskha_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="perhaizNuskha" Type="Self.perhaizNuskha" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="perhaizNuskha">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_perhaizNuskha_perhaizNuskha">
+          <End Role="perhaizNuskha" Type="Self.perhaizNuskha" Multiplicity="1" />
+          <End Role="perhaizNuskha1" Type="Self.perhaizNuskha" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="perhaizNuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="perhaizNuskha1">
+              <PropertyRef Name="id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -399,8 +605,12 @@
         </Association>
         <EntityContainer Name="HakeemhikmatAppModelStoreContainer">
           <EntitySet Name="Disease" EntityType="Self.Disease" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DiseaseRec" EntityType="Self.DiseaseRec" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Hakeem" EntityType="Self.Hakeem" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Hakeem_AverageRate" EntityType="Self.Hakeem_AverageRate" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Hakeemrate" EntityType="Self.Hakeemrate" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Ingredient" EntityType="Self.Ingredient" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Ingredient_Rating" EntityType="Self.Ingredient_Rating" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Nuskha" EntityType="Self.Nuskha" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NuskhaDisease" EntityType="Self.NuskhaDisease" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NuskhaIngredient" EntityType="Self.NuskhaIngredient" Schema="dbo" store:Type="Tables" />
@@ -408,11 +618,14 @@
           <EntitySet Name="Order_Detail" EntityType="Self.Order_Detail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Orders" EntityType="Self.Orders" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PatientDisease" EntityType="Self.PatientDisease" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Perhaiz" EntityType="Self.Perhaiz" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="perhaizNuskha" EntityType="Self.perhaizNuskha" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product_Disease" EntityType="Self.Product_Disease" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProductImage" EntityType="Self.ProductImage" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Productrating" EntityType="Self.Productrating" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Rate" EntityType="Self.Rate" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Usages" EntityType="Self.Usages" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK__Hakeem__hakeem_i__4F7CD00D" Association="Self.FK__Hakeem__hakeem_i__4F7CD00D">
@@ -420,16 +633,8 @@
             <End Role="Hakeem" EntitySet="Hakeem" />
           </AssociationSet>
           <AssociationSet Name="FK__Nuskha__hakeem_i__6383C8BA" Association="Self.FK__Nuskha__hakeem_i__6383C8BA">
-            <End Role="Users" EntitySet="Users" />
+            <End Role="Perhaiz" EntitySet="Perhaiz" />
             <End Role="Nuskha" EntitySet="Nuskha" />
-          </AssociationSet>
-          <AssociationSet Name="FK__NuskhaIng__ingre__52593CB8" Association="Self.FK__NuskhaIng__ingre__52593CB8">
-            <End Role="Ingredient" EntitySet="Ingredient" />
-            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredient" />
-          </AssociationSet>
-          <AssociationSet Name="FK__NuskhaIng__nuskh__6C190EBB" Association="Self.FK__NuskhaIng__nuskh__6C190EBB">
-            <End Role="Nuskha" EntitySet="Nuskha" />
-            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredient" />
           </AssociationSet>
           <AssociationSet Name="FK__Order_Det__order__5441852A" Association="Self.FK__Order_Det__order__5441852A">
             <End Role="Orders" EntitySet="Orders" />
@@ -471,13 +676,69 @@
             <End Role="Users" EntitySet="Users" />
             <End Role="Rate" EntitySet="Rate" />
           </AssociationSet>
+          <AssociationSet Name="FK_DiseaseRec_Disease" Association="Self.FK_DiseaseRec_Disease">
+            <End Role="Disease" EntitySet="Disease" />
+            <End Role="DiseaseRec" EntitySet="DiseaseRec" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DiseaseRec_Users" Association="Self.FK_DiseaseRec_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="DiseaseRec" EntitySet="DiseaseRec" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Hakeem_AverageRate_Nuskha" Association="Self.FK_Hakeem_AverageRate_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskha" />
+            <End Role="Hakeem_AverageRate" EntitySet="Hakeem_AverageRate" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Hakeemrate_Hakeem" Association="Self.FK_Hakeemrate_Hakeem">
+            <End Role="Hakeem" EntitySet="Hakeem" />
+            <End Role="Hakeemrate" EntitySet="Hakeemrate" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Hakeemrate_Users" Association="Self.FK_Hakeemrate_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Hakeemrate" EntitySet="Hakeemrate" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ingredient_Rating_Ingredient" Association="Self.FK_Ingredient_Rating_Ingredient">
+            <End Role="Ingredient" EntitySet="Ingredient" />
+            <End Role="Ingredient_Rating" EntitySet="Ingredient_Rating" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ingredient_Rating_Nuskha" Association="Self.FK_Ingredient_Rating_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskha" />
+            <End Role="Ingredient_Rating" EntitySet="Ingredient_Rating" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ingredient_Rating_Users" Association="Self.FK_Ingredient_Rating_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Ingredient_Rating" EntitySet="Ingredient_Rating" />
+          </AssociationSet>
           <AssociationSet Name="FK_NuskhaDisease_NuskhaDisease" Association="Self.FK_NuskhaDisease_NuskhaDisease">
             <End Role="NuskhaDisease" EntitySet="NuskhaDisease" />
             <End Role="NuskhaDisease1" EntitySet="NuskhaDisease" />
           </AssociationSet>
+          <AssociationSet Name="FK_NuskhaIngredient_Ingredient" Association="Self.FK_NuskhaIngredient_Ingredient">
+            <End Role="Ingredient" EntitySet="Ingredient" />
+            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredient" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NuskhaIngredient_Nuskha" Association="Self.FK_NuskhaIngredient_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskha" />
+            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredient" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NuskhaIngredient_NuskhaIngredient" Association="Self.FK_NuskhaIngredient_NuskhaIngredient">
+            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredient" />
+            <End Role="NuskhaIngredient1" EntitySet="NuskhaIngredient" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NuskhaIngredient_Users" Association="Self.FK_NuskhaIngredient_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredient" />
+          </AssociationSet>
           <AssociationSet Name="FK_NuskhaSteps_NuskhaSteps" Association="Self.FK_NuskhaSteps_NuskhaSteps">
             <End Role="Nuskha" EntitySet="Nuskha" />
             <End Role="NuskhaSteps" EntitySet="NuskhaSteps" />
+          </AssociationSet>
+          <AssociationSet Name="FK_perhaizNuskha_Nuskha" Association="Self.FK_perhaizNuskha_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskha" />
+            <End Role="perhaizNuskha" EntitySet="perhaizNuskha" />
+          </AssociationSet>
+          <AssociationSet Name="FK_perhaizNuskha_perhaizNuskha" Association="Self.FK_perhaizNuskha_perhaizNuskha">
+            <End Role="perhaizNuskha" EntitySet="perhaizNuskha" />
+            <End Role="perhaizNuskha1" EntitySet="perhaizNuskha" />
           </AssociationSet>
           <AssociationSet Name="FK_Product_Nuskha" Association="Self.FK_Product_Nuskha">
             <End Role="Nuskha" EntitySet="Nuskha" />
@@ -496,7 +757,8 @@
             <End Role="Usages" EntitySet="Usages" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="HakeemhikmatAppModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -509,6 +771,17 @@
           <Property Name="decription" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="PatientDiseases" Relationship="Self.FK__PatientDi__disea__571DF1D5" FromRole="Disease" ToRole="PatientDisease" />
           <NavigationProperty Name="Product_Disease" Relationship="Self.FK__Product_D__disea__59063A47" FromRole="Disease" ToRole="Product_Disease" />
+          <NavigationProperty Name="DiseaseRecs" Relationship="Self.FK_DiseaseRec_Disease" FromRole="Disease" ToRole="DiseaseRec" />
+        </EntityType>
+        <EntityType Name="DiseaseRec">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="diseaseid" Type="Int32" />
+          <Property Name="userid" Type="Int32" />
+          <NavigationProperty Name="Disease" Relationship="Self.FK_DiseaseRec_Disease" FromRole="DiseaseRec" ToRole="Disease" />
+          <NavigationProperty Name="User" Relationship="Self.FK_DiseaseRec_Users" FromRole="DiseaseRec" ToRole="Users" />
         </EntityType>
         <EntityType Name="Hakeem">
           <Key>
@@ -518,6 +791,27 @@
           <Property Name="hakeem_id" Type="Int32" />
           <Property Name="Experiences" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="User" Relationship="Self.FK__Hakeem__hakeem_i__4F7CD00D" FromRole="Hakeem" ToRole="Users" />
+          <NavigationProperty Name="Hakeemrates" Relationship="Self.FK_Hakeemrate_Hakeem" FromRole="Hakeem" ToRole="Hakeemrate" />
+        </EntityType>
+        <EntityType Name="Hakeem_AverageRate">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="hakeem_id" Type="Int32" />
+          <Property Name="AverageRating" Type="Double" />
+          <NavigationProperty Name="Nuskha" Relationship="Self.FK_Hakeem_AverageRate_Nuskha" FromRole="Hakeem_AverageRate" ToRole="Nuskha" />
+        </EntityType>
+        <EntityType Name="Hakeemrate">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" />
+          <Property Name="hakeem_id" Type="Int32" />
+          <Property Name="rating" Type="Int32" />
+          <NavigationProperty Name="Hakeem" Relationship="Self.FK_Hakeemrate_Hakeem" FromRole="Hakeemrate" ToRole="Hakeem" />
+          <NavigationProperty Name="User" Relationship="Self.FK_Hakeemrate_Users" FromRole="Hakeemrate" ToRole="Users" />
         </EntityType>
         <EntityType Name="Ingredient">
           <Key>
@@ -526,7 +820,40 @@
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="Publicity" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="NuskhaIngredients" Relationship="Self.FK__NuskhaIng__ingre__52593CB8" FromRole="Ingredient" ToRole="NuskhaIngredient" />
+          <NavigationProperty Name="Ingredient_Rating" Relationship="Self.FK_Ingredient_Rating_Ingredient" FromRole="Ingredient" ToRole="Ingredient_Rating" />
+          <NavigationProperty Name="NuskhaIngredients" Relationship="Self.FK_NuskhaIngredient_Ingredient" FromRole="Ingredient" ToRole="NuskhaIngredient" />
+        </EntityType>
+        <EntityType Name="Ingredient_Rating">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nuskha_id" Type="Int32" />
+          <Property Name="ingredient_id" Type="Int32" />
+          <Property Name="user_id" Type="Int32" />
+          <Property Name="Rating" Type="Int32" />
+          <NavigationProperty Name="Ingredient" Relationship="Self.FK_Ingredient_Rating_Ingredient" FromRole="Ingredient_Rating" ToRole="Ingredient" />
+          <NavigationProperty Name="Nuskha" Relationship="Self.FK_Ingredient_Rating_Nuskha" FromRole="Ingredient_Rating" ToRole="Nuskha" />
+          <NavigationProperty Name="User" Relationship="Self.FK_Ingredient_Rating_Users" FromRole="Ingredient_Rating" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Nuskha">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="hakeem_id" Type="Int32" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="publicity" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="perhaiz_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Hakeem_AverageRate" Relationship="Self.FK_Hakeem_AverageRate_Nuskha" FromRole="Nuskha" ToRole="Hakeem_AverageRate" />
+          <NavigationProperty Name="Ingredient_Rating" Relationship="Self.FK_Ingredient_Rating_Nuskha" FromRole="Nuskha" ToRole="Ingredient_Rating" />
+          <NavigationProperty Name="Perhaiz" Relationship="Self.FK__Nuskha__hakeem_i__6383C8BA" FromRole="Nuskha" ToRole="Perhaiz" />
+          <NavigationProperty Name="Rates" Relationship="Self.FK__Rate__nuskha_id__6FE99F9F" FromRole="Nuskha" ToRole="Rate" />
+          <NavigationProperty Name="NuskhaIngredients" Relationship="Self.FK_NuskhaIngredient_Nuskha" FromRole="Nuskha" ToRole="NuskhaIngredient" />
+          <NavigationProperty Name="NuskhaSteps" Relationship="Self.FK_NuskhaSteps_NuskhaSteps" FromRole="Nuskha" ToRole="NuskhaSteps" />
+          <NavigationProperty Name="perhaizNuskhas" Relationship="Self.FK_perhaizNuskha_Nuskha" FromRole="Nuskha" ToRole="perhaizNuskha" />
+          <NavigationProperty Name="Products" Relationship="Self.FK_Product_Nuskha" FromRole="Nuskha" ToRole="Product" />
+          <NavigationProperty Name="Usages" Relationship="Self.FK_Usages_Nuskha" FromRole="Nuskha" ToRole="Usages" />
         </EntityType>
         <EntityType Name="NuskhaDisease">
           <Key>
@@ -547,8 +874,12 @@
           <Property Name="ingredient_id" Type="Int32" />
           <Property Name="quanity" Type="Int32" />
           <Property Name="unit" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="Ingredient" Relationship="Self.FK__NuskhaIng__ingre__52593CB8" FromRole="NuskhaIngredient" ToRole="Ingredient" />
-          <NavigationProperty Name="Nuskha" Relationship="HakeemhikmatAppModel.FK__NuskhaIng__nuskh__6C190EBB" FromRole="NuskhaIngredient" ToRole="Nuskha" />
+          <Property Name="user_id" Type="Int32" />
+          <NavigationProperty Name="Ingredient" Relationship="Self.FK_NuskhaIngredient_Ingredient" FromRole="NuskhaIngredient" ToRole="Ingredient" />
+          <NavigationProperty Name="Nuskha" Relationship="Self.FK_NuskhaIngredient_Nuskha" FromRole="NuskhaIngredient" ToRole="Nuskha" />
+          <NavigationProperty Name="NuskhaIngredient1" Relationship="Self.FK_NuskhaIngredient_NuskhaIngredient" FromRole="NuskhaIngredient" ToRole="NuskhaIngredient1" />
+          <NavigationProperty Name="NuskhaIngredient2" Relationship="Self.FK_NuskhaIngredient_NuskhaIngredient" FromRole="NuskhaIngredient1" ToRole="NuskhaIngredient" />
+          <NavigationProperty Name="User" Relationship="Self.FK_NuskhaIngredient_Users" FromRole="NuskhaIngredient" ToRole="Users" />
         </EntityType>
         <EntityType Name="NuskhaStep">
           <Key>
@@ -557,8 +888,7 @@
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="steps" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="nuskha_id" Type="Int32" />
-          <Property Name="usage" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="Nuskha" Relationship="HakeemhikmatAppModel.FK_NuskhaSteps_NuskhaSteps" FromRole="NuskhaStep" ToRole="Nuskha" />
+          <NavigationProperty Name="Nuskha" Relationship="Self.FK_NuskhaSteps_NuskhaSteps" FromRole="NuskhaSteps" ToRole="Nuskha" />
         </EntityType>
         <EntityType Name="Order_Detail">
           <Key>
@@ -571,7 +901,7 @@
           <Property Name="rating" Type="Int32" />
           <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="Order" Relationship="Self.FK__Order_Det__order__5441852A" FromRole="Order_Detail" ToRole="Orders" />
-          <NavigationProperty Name="Product" Relationship="HakeemhikmatAppModel.FK__Order_Det__produ__5535A963" FromRole="Order_Detail" ToRole="Product" />
+          <NavigationProperty Name="Product" Relationship="Self.FK__Order_Det__produ__5535A963" FromRole="Order_Detail" ToRole="Product" />
         </EntityType>
         <EntityType Name="Order">
           <Key>
@@ -592,6 +922,43 @@
           <Property Name="disease_id" Type="Int32" />
           <NavigationProperty Name="Disease" Relationship="Self.FK__PatientDi__disea__571DF1D5" FromRole="PatientDisease" ToRole="Disease" />
         </EntityType>
+        <EntityType Name="Perhaiz">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Perhaiz1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Nuskhas" Relationship="Self.FK__Nuskha__hakeem_i__6383C8BA" FromRole="Perhaiz" ToRole="Nuskha" />
+        </EntityType>
+        <EntityType Name="perhaizNuskha">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="perhaiz_id" Type="Int32" />
+          <Property Name="nuskha_id" Type="Int32" />
+          <NavigationProperty Name="Nuskha" Relationship="Self.FK_perhaizNuskha_Nuskha" FromRole="perhaizNuskha" ToRole="Nuskha" />
+          <NavigationProperty Name="perhaizNuskha1" Relationship="Self.FK_perhaizNuskha_perhaizNuskha" FromRole="perhaizNuskha" ToRole="perhaizNuskha1" />
+          <NavigationProperty Name="perhaizNuskha2" Relationship="Self.FK_perhaizNuskha_perhaizNuskha" FromRole="perhaizNuskha1" ToRole="perhaizNuskha" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="hakeem_id" Type="Int32" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="price" Type="Int32" />
+          <Property Name="gender" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="nuskha_id" Type="Int32" />
+          <Property Name="image" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <NavigationProperty Name="Nuskha" Relationship="Self.FK_Product_Nuskha" FromRole="Product" ToRole="Nuskha" />
+          <NavigationProperty Name="Order_Detail" Relationship="Self.FK__Order_Det__produ__5535A963" FromRole="Product" ToRole="Order_Detail" />
+          <NavigationProperty Name="User" Relationship="Self.FK__Product__hakeem___5165187F" FromRole="Product" ToRole="Users" />
+          <NavigationProperty Name="Product_Disease" Relationship="Self.FK__Product_D__produ__5AEE82B9" FromRole="Product" ToRole="Product_Disease" />
+          <NavigationProperty Name="ProductImages" Relationship="Self.FK__ProductIm__produ__5441852A" FromRole="Product" ToRole="ProductImage" />
+          <NavigationProperty Name="Productratings" Relationship="Self.FK_Productrating_Product" FromRole="Product" ToRole="Productrating" />
+        </EntityType>
         <EntityType Name="Product_Disease">
           <Key>
             <PropertyRef Name="id" />
@@ -600,7 +967,7 @@
           <Property Name="disease_id" Type="Int32" />
           <Property Name="product_id" Type="Int32" />
           <NavigationProperty Name="Disease" Relationship="Self.FK__Product_D__disea__59063A47" FromRole="Product_Disease" ToRole="Disease" />
-          <NavigationProperty Name="Product" Relationship="HakeemhikmatAppModel.FK__Product_D__produ__5AEE82B9" FromRole="Product_Disease" ToRole="Product" />
+          <NavigationProperty Name="Product" Relationship="Self.FK__Product_D__produ__5AEE82B9" FromRole="Product_Disease" ToRole="Product" />
         </EntityType>
         <EntityType Name="ProductImage">
           <Key>
@@ -609,7 +976,18 @@
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="product_id" Type="Int32" />
           <Property Name="image_path" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="Product" Relationship="HakeemhikmatAppModel.FK__ProductIm__produ__5441852A" FromRole="ProductImage" ToRole="Product" />
+          <NavigationProperty Name="Product" Relationship="Self.FK__ProductIm__produ__5441852A" FromRole="ProductImage" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="Productrating">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="rating" Type="Double" />
+          <Property Name="productid" Type="Int32" />
+          <Property Name="userid" Type="Int32" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_Productrating_Product" FromRole="Productrating" ToRole="Product" />
+          <NavigationProperty Name="User" Relationship="Self.FK_Productrating_Users" FromRole="Productrating" ToRole="Users" />
         </EntityType>
         <EntityType Name="Rate">
           <Key>
@@ -620,8 +998,27 @@
           <Property Name="user_id" Type="Int32" />
           <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="rating" Type="Double" />
+          <NavigationProperty Name="Nuskha" Relationship="Self.FK__Rate__nuskha_id__6FE99F9F" FromRole="Rate" ToRole="Nuskha" />
           <NavigationProperty Name="User" Relationship="Self.FK__Rate__user_id__5CD6CB2B" FromRole="Rate" ToRole="Users" />
-          <NavigationProperty Name="Nuskha" Relationship="HakeemhikmatAppModel.FK__Rate__nuskha_id__6FE99F9F" FromRole="Rate" ToRole="Nuskha" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Usage">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="usages" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="nushkha_id" Type="Int32" />
+          <NavigationProperty Name="Nuskha" Relationship="Self.FK_Usages_Nuskha" FromRole="Usages" ToRole="Nuskha" />
         </EntityType>
         <EntityType Name="User">
           <Key>
@@ -632,12 +1029,16 @@
           <Property Name="email" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="password" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="rol" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Diseases" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DiseaseRecs" Relationship="Self.FK_DiseaseRec_Users" FromRole="Users" ToRole="DiseaseRec" />
           <NavigationProperty Name="Hakeems" Relationship="Self.FK__Hakeem__hakeem_i__4F7CD00D" FromRole="Users" ToRole="Hakeem" />
+          <NavigationProperty Name="Hakeemrates" Relationship="Self.FK_Hakeemrate_Users" FromRole="Users" ToRole="Hakeemrate" />
+          <NavigationProperty Name="Ingredient_Rating" Relationship="Self.FK_Ingredient_Rating_Users" FromRole="Users" ToRole="Ingredient_Rating" />
+          <NavigationProperty Name="NuskhaIngredients" Relationship="Self.FK_NuskhaIngredient_Users" FromRole="Users" ToRole="NuskhaIngredient" />
           <NavigationProperty Name="Orders" Relationship="Self.FK__Orders__user_id__5629CD9C" FromRole="Users" ToRole="Orders" />
+          <NavigationProperty Name="Products" Relationship="Self.FK__Product__hakeem___5165187F" FromRole="Users" ToRole="Product" />
+          <NavigationProperty Name="Productratings" Relationship="Self.FK_Productrating_Users" FromRole="Users" ToRole="Productrating" />
           <NavigationProperty Name="Rates" Relationship="Self.FK__Rate__user_id__5CD6CB2B" FromRole="Users" ToRole="Rate" />
-          <NavigationProperty Name="Productratings" Relationship="HakeemhikmatAppModel.FK_Productrating_Users" FromRole="User" ToRole="Productrating" />
-          <NavigationProperty Name="Nuskhas" Relationship="HakeemhikmatAppModel.FK__Nuskha__hakeem_i__6383C8BA" FromRole="User" ToRole="Nuskha" />
-          <NavigationProperty Name="Products" Relationship="HakeemhikmatAppModel.FK__Product__hakeem___5165187F" FromRole="User" ToRole="Product" />
         </EntityType>
         <Association Name="FK__PatientDi__disea__571DF1D5">
           <End Role="Disease" Type="Self.Disease" Multiplicity="0..1" />
@@ -663,6 +1064,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_DiseaseRec_Disease">
+          <End Role="Disease" Type="Self.Disease" Multiplicity="0..1" />
+          <End Role="DiseaseRec" Type="Self.DiseaseRec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disease">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="DiseaseRec">
+              <PropertyRef Name="diseaseid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DiseaseRec_Users">
+          <End Role="Users" Type="Self.User" Multiplicity="0..1" />
+          <End Role="DiseaseRec" Type="Self.DiseaseRec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="DiseaseRec">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__Hakeem__hakeem_i__4F7CD00D">
           <End Role="Users" Type="Self.User" Multiplicity="0..1" />
           <End Role="Hakeem" Type="Self.Hakeem" Multiplicity="*" />
@@ -675,7 +1100,55 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__NuskhaIng__ingre__52593CB8">
+        <Association Name="FK_Hakeemrate_Hakeem">
+          <End Role="Hakeem" Type="Self.Hakeem" Multiplicity="0..1" />
+          <End Role="Hakeemrate" Type="Self.Hakeemrate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hakeem">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Hakeemrate">
+              <PropertyRef Name="hakeem_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Hakeem_AverageRate_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="Hakeem_AverageRate" Type="Self.Hakeem_AverageRate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Hakeem_AverageRate">
+              <PropertyRef Name="hakeem_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Hakeemrate_Users">
+          <End Role="Users" Type="Self.User" Multiplicity="0..1" />
+          <End Role="Hakeemrate" Type="Self.Hakeemrate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Hakeemrate">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ingredient_Rating_Ingredient">
+          <End Role="Ingredient" Type="Self.Ingredient" Multiplicity="0..1" />
+          <End Role="Ingredient_Rating" Type="Self.Ingredient_Rating" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ingredient">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ingredient_Rating">
+              <PropertyRef Name="ingredient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NuskhaIngredient_Ingredient">
           <End Role="Ingredient" Type="Self.Ingredient" Multiplicity="0..1" />
           <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="*" />
           <ReferentialConstraint>
@@ -684,6 +1157,114 @@
             </Principal>
             <Dependent Role="NuskhaIngredient">
               <PropertyRef Name="ingredient_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ingredient_Rating_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="Ingredient_Rating" Type="Self.Ingredient_Rating" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ingredient_Rating">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ingredient_Rating_Users">
+          <End Role="Users" Type="Self.User" Multiplicity="0..1" />
+          <End Role="Ingredient_Rating" Type="Self.Ingredient_Rating" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ingredient_Rating">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Nuskha__hakeem_i__6383C8BA">
+          <End Role="Perhaiz" Type="Self.Perhaiz" Multiplicity="0..1" />
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Perhaiz">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Nuskha">
+              <PropertyRef Name="perhaiz_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Rate__nuskha_id__6FE99F9F">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="Rate" Type="Self.Rate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Rate">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NuskhaIngredient_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="NuskhaIngredient">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NuskhaSteps_NuskhaSteps">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="NuskhaSteps" Type="Self.NuskhaStep" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="NuskhaSteps">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_perhaizNuskha_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="perhaizNuskha" Type="Self.perhaizNuskha" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="perhaizNuskha">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="nuskha_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Usages_Nuskha">
+          <End Role="Nuskha" Type="Self.Nuskha" Multiplicity="0..1" />
+          <End Role="Usages" Type="Self.Usage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Usages">
+              <PropertyRef Name="nushkha_id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -699,6 +1280,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_NuskhaIngredient_NuskhaIngredient">
+          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="1" />
+          <End Role="NuskhaIngredient1" Type="Self.NuskhaIngredient" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="NuskhaIngredient">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="NuskhaIngredient1">
+              <PropertyRef Name="id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NuskhaIngredient_Users">
+          <End Role="Users" Type="Self.User" Multiplicity="0..1" />
+          <End Role="NuskhaIngredient" Type="Self.NuskhaIngredient" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="NuskhaIngredient">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__Order_Det__order__5441852A">
           <End Role="Orders" Type="Self.Order" Multiplicity="0..1" />
           <End Role="Order_Detail" Type="Self.Order_Detail" Multiplicity="*" />
@@ -708,6 +1313,18 @@
             </Principal>
             <Dependent Role="Order_Detail">
               <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Order_Det__produ__5535A963">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Order_Detail" Type="Self.Order_Detail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Order_Detail">
+              <PropertyRef Name="product_id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -723,6 +1340,78 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_perhaizNuskha_perhaizNuskha">
+          <End Role="perhaizNuskha" Type="Self.perhaizNuskha" Multiplicity="1" />
+          <End Role="perhaizNuskha1" Type="Self.perhaizNuskha" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="perhaizNuskha">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="perhaizNuskha1">
+              <PropertyRef Name="id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Product__hakeem___5165187F">
+          <End Role="Users" Type="Self.User" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="hakeem_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Product_D__produ__5AEE82B9">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Product_Disease" Type="Self.Product_Disease" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Product_Disease">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ProductIm__produ__5441852A">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="ProductImage" Type="Self.ProductImage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ProductImage">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Productrating_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Productrating" Type="Self.Productrating" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Productrating">
+              <PropertyRef Name="productid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Productrating_Users">
+          <End Role="Users" Type="Self.User" Multiplicity="0..1" />
+          <End Role="Productrating" Type="Self.Productrating" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Productrating">
+              <PropertyRef Name="userid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__Rate__user_id__5CD6CB2B">
           <End Role="Users" Type="Self.User" Multiplicity="0..1" />
           <End Role="Rate" Type="Self.Rate" Multiplicity="*" />
@@ -735,19 +1424,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="HakeemhikmatAppEntities3" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="HakeemhikmatAppEntities4" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Diseases" EntityType="Self.Disease" />
+          <EntitySet Name="DiseaseRecs" EntityType="Self.DiseaseRec" />
           <EntitySet Name="Hakeems" EntityType="Self.Hakeem" />
+          <EntitySet Name="Hakeem_AverageRate" EntityType="Self.Hakeem_AverageRate" />
+          <EntitySet Name="Hakeemrates" EntityType="Self.Hakeemrate" />
           <EntitySet Name="Ingredients" EntityType="Self.Ingredient" />
+          <EntitySet Name="Ingredient_Rating" EntityType="Self.Ingredient_Rating" />
+          <EntitySet Name="Nuskhas" EntityType="Self.Nuskha" />
           <EntitySet Name="NuskhaDiseases" EntityType="Self.NuskhaDisease" />
           <EntitySet Name="NuskhaIngredients" EntityType="Self.NuskhaIngredient" />
           <EntitySet Name="NuskhaSteps" EntityType="Self.NuskhaStep" />
           <EntitySet Name="Order_Detail" EntityType="Self.Order_Detail" />
           <EntitySet Name="Orders" EntityType="Self.Order" />
           <EntitySet Name="PatientDiseases" EntityType="Self.PatientDisease" />
+          <EntitySet Name="Perhaizs" EntityType="Self.Perhaiz" />
+          <EntitySet Name="perhaizNuskhas" EntityType="Self.perhaizNuskha" />
+          <EntitySet Name="Products" EntityType="Self.Product" />
           <EntitySet Name="Product_Disease" EntityType="Self.Product_Disease" />
           <EntitySet Name="ProductImages" EntityType="Self.ProductImage" />
+          <EntitySet Name="Productratings" EntityType="Self.Productrating" />
           <EntitySet Name="Rates" EntityType="Self.Rate" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <EntitySet Name="Usages" EntityType="Self.Usage" />
           <EntitySet Name="Users" EntityType="Self.User" />
           <AssociationSet Name="FK__PatientDi__disea__571DF1D5" Association="Self.FK__PatientDi__disea__571DF1D5">
             <End Role="Disease" EntitySet="Diseases" />
@@ -757,292 +1457,148 @@
             <End Role="Disease" EntitySet="Diseases" />
             <End Role="Product_Disease" EntitySet="Product_Disease" />
           </AssociationSet>
+          <AssociationSet Name="FK_DiseaseRec_Disease" Association="Self.FK_DiseaseRec_Disease">
+            <End Role="Disease" EntitySet="Diseases" />
+            <End Role="DiseaseRec" EntitySet="DiseaseRecs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DiseaseRec_Users" Association="Self.FK_DiseaseRec_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="DiseaseRec" EntitySet="DiseaseRecs" />
+          </AssociationSet>
           <AssociationSet Name="FK__Hakeem__hakeem_i__4F7CD00D" Association="Self.FK__Hakeem__hakeem_i__4F7CD00D">
             <End Role="Users" EntitySet="Users" />
             <End Role="Hakeem" EntitySet="Hakeems" />
           </AssociationSet>
-          <AssociationSet Name="FK__NuskhaIng__ingre__52593CB8" Association="Self.FK__NuskhaIng__ingre__52593CB8">
+          <AssociationSet Name="FK_Hakeemrate_Hakeem" Association="Self.FK_Hakeemrate_Hakeem">
+            <End Role="Hakeem" EntitySet="Hakeems" />
+            <End Role="Hakeemrate" EntitySet="Hakeemrates" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Hakeem_AverageRate_Nuskha" Association="Self.FK_Hakeem_AverageRate_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+            <End Role="Hakeem_AverageRate" EntitySet="Hakeem_AverageRate" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Hakeemrate_Users" Association="Self.FK_Hakeemrate_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Hakeemrate" EntitySet="Hakeemrates" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ingredient_Rating_Ingredient" Association="Self.FK_Ingredient_Rating_Ingredient">
+            <End Role="Ingredient" EntitySet="Ingredients" />
+            <End Role="Ingredient_Rating" EntitySet="Ingredient_Rating" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NuskhaIngredient_Ingredient" Association="Self.FK_NuskhaIngredient_Ingredient">
             <End Role="Ingredient" EntitySet="Ingredients" />
             <End Role="NuskhaIngredient" EntitySet="NuskhaIngredients" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ingredient_Rating_Nuskha" Association="Self.FK_Ingredient_Rating_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+            <End Role="Ingredient_Rating" EntitySet="Ingredient_Rating" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ingredient_Rating_Users" Association="Self.FK_Ingredient_Rating_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Ingredient_Rating" EntitySet="Ingredient_Rating" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Nuskha__hakeem_i__6383C8BA" Association="Self.FK__Nuskha__hakeem_i__6383C8BA">
+            <End Role="Perhaiz" EntitySet="Perhaizs" />
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Rate__nuskha_id__6FE99F9F" Association="Self.FK__Rate__nuskha_id__6FE99F9F">
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+            <End Role="Rate" EntitySet="Rates" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NuskhaIngredient_Nuskha" Association="Self.FK_NuskhaIngredient_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredients" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NuskhaSteps_NuskhaSteps" Association="Self.FK_NuskhaSteps_NuskhaSteps">
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+            <End Role="NuskhaSteps" EntitySet="NuskhaSteps" />
+          </AssociationSet>
+          <AssociationSet Name="FK_perhaizNuskha_Nuskha" Association="Self.FK_perhaizNuskha_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+            <End Role="perhaizNuskha" EntitySet="perhaizNuskhas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_Nuskha" Association="Self.FK_Product_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+            <End Role="Product" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Usages_Nuskha" Association="Self.FK_Usages_Nuskha">
+            <End Role="Nuskha" EntitySet="Nuskhas" />
+            <End Role="Usages" EntitySet="Usages" />
           </AssociationSet>
           <AssociationSet Name="FK_NuskhaDisease_NuskhaDisease" Association="Self.FK_NuskhaDisease_NuskhaDisease">
             <End Role="NuskhaDisease" EntitySet="NuskhaDiseases" />
             <End Role="NuskhaDisease1" EntitySet="NuskhaDiseases" />
           </AssociationSet>
+          <AssociationSet Name="FK_NuskhaIngredient_NuskhaIngredient" Association="Self.FK_NuskhaIngredient_NuskhaIngredient">
+            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredients" />
+            <End Role="NuskhaIngredient1" EntitySet="NuskhaIngredients" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NuskhaIngredient_Users" Association="Self.FK_NuskhaIngredient_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredients" />
+          </AssociationSet>
           <AssociationSet Name="FK__Order_Det__order__5441852A" Association="Self.FK__Order_Det__order__5441852A">
             <End Role="Orders" EntitySet="Orders" />
+            <End Role="Order_Detail" EntitySet="Order_Detail" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Order_Det__produ__5535A963" Association="Self.FK__Order_Det__produ__5535A963">
+            <End Role="Product" EntitySet="Products" />
             <End Role="Order_Detail" EntitySet="Order_Detail" />
           </AssociationSet>
           <AssociationSet Name="FK__Orders__user_id__5629CD9C" Association="Self.FK__Orders__user_id__5629CD9C">
             <End Role="Users" EntitySet="Users" />
             <End Role="Orders" EntitySet="Orders" />
           </AssociationSet>
+          <AssociationSet Name="FK_perhaizNuskha_perhaizNuskha" Association="Self.FK_perhaizNuskha_perhaizNuskha">
+            <End Role="perhaizNuskha" EntitySet="perhaizNuskhas" />
+            <End Role="perhaizNuskha1" EntitySet="perhaizNuskhas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Product__hakeem___5165187F" Association="Self.FK__Product__hakeem___5165187F">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Product" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Product_D__produ__5AEE82B9" Association="Self.FK__Product_D__produ__5AEE82B9">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="Product_Disease" EntitySet="Product_Disease" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ProductIm__produ__5441852A" Association="Self.FK__ProductIm__produ__5441852A">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="ProductImage" EntitySet="ProductImages" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Productrating_Product" Association="Self.FK_Productrating_Product">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="Productrating" EntitySet="Productratings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Productrating_Users" Association="Self.FK_Productrating_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Productrating" EntitySet="Productratings" />
+          </AssociationSet>
           <AssociationSet Name="FK__Rate__user_id__5CD6CB2B" Association="Self.FK__Rate__user_id__5CD6CB2B">
             <End Role="Users" EntitySet="Users" />
             <End Role="Rate" EntitySet="Rates" />
           </AssociationSet>
-          <EntitySet Name="Productratings" EntityType="HakeemhikmatAppModel.Productrating" />
-          <EntitySet Name="Usages" EntityType="HakeemhikmatAppModel.Usage" />
-          <AssociationSet Name="FK_Productrating_Users" Association="HakeemhikmatAppModel.FK_Productrating_Users">
-            <End Role="User" EntitySet="Users" />
-            <End Role="Productrating" EntitySet="Productratings" />
-          </AssociationSet>
-          <EntitySet Name="Nuskhas" EntityType="HakeemhikmatAppModel.Nuskha" />
-          <AssociationSet Name="FK__Nuskha__hakeem_i__6383C8BA" Association="HakeemhikmatAppModel.FK__Nuskha__hakeem_i__6383C8BA">
-            <End Role="User" EntitySet="Users" />
-            <End Role="Nuskha" EntitySet="Nuskhas" />
-          </AssociationSet>
-          <AssociationSet Name="FK__NuskhaIng__nuskh__6C190EBB" Association="HakeemhikmatAppModel.FK__NuskhaIng__nuskh__6C190EBB">
-            <End Role="Nuskha" EntitySet="Nuskhas" />
-            <End Role="NuskhaIngredient" EntitySet="NuskhaIngredients" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Rate__nuskha_id__6FE99F9F" Association="HakeemhikmatAppModel.FK__Rate__nuskha_id__6FE99F9F">
-            <End Role="Nuskha" EntitySet="Nuskhas" />
-            <End Role="Rate" EntitySet="Rates" />
-          </AssociationSet>
-          <AssociationSet Name="FK_NuskhaSteps_NuskhaSteps" Association="HakeemhikmatAppModel.FK_NuskhaSteps_NuskhaSteps">
-            <End Role="Nuskha" EntitySet="Nuskhas" />
-            <End Role="NuskhaStep" EntitySet="NuskhaSteps" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Usages_Nuskha" Association="HakeemhikmatAppModel.FK_Usages_Nuskha">
-            <End Role="Nuskha" EntitySet="Nuskhas" />
-            <End Role="Usage" EntitySet="Usages" />
-          </AssociationSet>
-          <EntitySet Name="Products" EntityType="HakeemhikmatAppModel.Product" />
-          <AssociationSet Name="FK_Product_Nuskha" Association="HakeemhikmatAppModel.FK_Product_Nuskha">
-            <End Role="Nuskha" EntitySet="Nuskhas" />
-            <End Role="Product" EntitySet="Products" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Order_Det__produ__5535A963" Association="HakeemhikmatAppModel.FK__Order_Det__produ__5535A963">
-            <End Role="Product" EntitySet="Products" />
-            <End Role="Order_Detail" EntitySet="Order_Detail" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Product__hakeem___5165187F" Association="HakeemhikmatAppModel.FK__Product__hakeem___5165187F">
-            <End Role="User" EntitySet="Users" />
-            <End Role="Product" EntitySet="Products" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Product_D__produ__5AEE82B9" Association="HakeemhikmatAppModel.FK__Product_D__produ__5AEE82B9">
-            <End Role="Product" EntitySet="Products" />
-            <End Role="Product_Disease" EntitySet="Product_Disease" />
-          </AssociationSet>
-          <AssociationSet Name="FK__ProductIm__produ__5441852A" Association="HakeemhikmatAppModel.FK__ProductIm__produ__5441852A">
-            <End Role="Product" EntitySet="Products" />
-            <End Role="ProductImage" EntitySet="ProductImages" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Productrating_Product" Association="HakeemhikmatAppModel.FK_Productrating_Product">
-            <End Role="Product" EntitySet="Products" />
-            <End Role="Productrating" EntitySet="Productratings" />
-          </AssociationSet>
         </EntityContainer>
-        <EntityType Name="Productrating">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="rating" Type="Double" />
-          <Property Name="productid" Type="Int32" />
-          <Property Name="userid" Type="Int32" />
-          <NavigationProperty Name="User" Relationship="HakeemhikmatAppModel.FK_Productrating_Users" FromRole="Productrating" ToRole="User" />
-          <NavigationProperty Name="Product" Relationship="HakeemhikmatAppModel.FK_Productrating_Product" FromRole="Productrating" ToRole="Product" />
-        </EntityType>
-        <EntityType Name="Usage">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="usages" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="nushkha_id" Type="Int32" />
-          <NavigationProperty Name="Nuskha" Relationship="HakeemhikmatAppModel.FK_Usages_Nuskha" FromRole="Usage" ToRole="Nuskha" />
-        </EntityType>
-        <Association Name="FK_Productrating_Users">
-          <End Type="HakeemhikmatAppModel.User" Role="User" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Productrating" Role="Productrating" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="User">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Productrating">
-              <PropertyRef Name="userid" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="Nuskha">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="hakeem_id" Type="Int32" />
-          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="publicity" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="User" Relationship="HakeemhikmatAppModel.FK__Nuskha__hakeem_i__6383C8BA" FromRole="Nuskha" ToRole="User" />
-          <NavigationProperty Name="NuskhaIngredients" Relationship="HakeemhikmatAppModel.FK__NuskhaIng__nuskh__6C190EBB" FromRole="Nuskha" ToRole="NuskhaIngredient" />
-          <NavigationProperty Name="Rates" Relationship="HakeemhikmatAppModel.FK__Rate__nuskha_id__6FE99F9F" FromRole="Nuskha" ToRole="Rate" />
-          <NavigationProperty Name="NuskhaSteps" Relationship="HakeemhikmatAppModel.FK_NuskhaSteps_NuskhaSteps" FromRole="Nuskha" ToRole="NuskhaStep" />
-          <NavigationProperty Name="Usages" Relationship="HakeemhikmatAppModel.FK_Usages_Nuskha" FromRole="Nuskha" ToRole="Usage" />
-          <NavigationProperty Name="Products" Relationship="HakeemhikmatAppModel.FK_Product_Nuskha" FromRole="Nuskha" ToRole="Product" />
-        </EntityType>
-        <Association Name="FK__Nuskha__hakeem_i__6383C8BA">
-          <End Type="HakeemhikmatAppModel.User" Role="User" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Nuskha" Role="Nuskha" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="User">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Nuskha">
-              <PropertyRef Name="hakeem_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__NuskhaIng__nuskh__6C190EBB">
-          <End Type="HakeemhikmatAppModel.Nuskha" Role="Nuskha" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.NuskhaIngredient" Role="NuskhaIngredient" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Nuskha">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="NuskhaIngredient">
-              <PropertyRef Name="nuskha_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Rate__nuskha_id__6FE99F9F">
-          <End Type="HakeemhikmatAppModel.Nuskha" Role="Nuskha" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Rate" Role="Rate" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Nuskha">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Rate">
-              <PropertyRef Name="nuskha_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_NuskhaSteps_NuskhaSteps">
-          <End Type="HakeemhikmatAppModel.Nuskha" Role="Nuskha" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.NuskhaStep" Role="NuskhaStep" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Nuskha">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="NuskhaStep">
-              <PropertyRef Name="nuskha_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Usages_Nuskha">
-          <End Type="HakeemhikmatAppModel.Nuskha" Role="Nuskha" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Usage" Role="Usage" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Nuskha">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Usage">
-              <PropertyRef Name="nushkha_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="Product">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="hakeem_id" Type="Int32" />
-          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="price" Type="Int32" />
-          <Property Name="gender" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="nuskha_id" Type="Int32" />
-          <Property Name="image" Type="Binary" MaxLength="Max" FixedLength="false" />
-          <NavigationProperty Name="Nuskha" Relationship="HakeemhikmatAppModel.FK_Product_Nuskha" FromRole="Product" ToRole="Nuskha" />
-          <NavigationProperty Name="Order_Detail" Relationship="HakeemhikmatAppModel.FK__Order_Det__produ__5535A963" FromRole="Product" ToRole="Order_Detail" />
-          <NavigationProperty Name="User" Relationship="HakeemhikmatAppModel.FK__Product__hakeem___5165187F" FromRole="Product" ToRole="User" />
-          <NavigationProperty Name="Product_Disease" Relationship="HakeemhikmatAppModel.FK__Product_D__produ__5AEE82B9" FromRole="Product" ToRole="Product_Disease" />
-          <NavigationProperty Name="ProductImages" Relationship="HakeemhikmatAppModel.FK__ProductIm__produ__5441852A" FromRole="Product" ToRole="ProductImage" />
-          <NavigationProperty Name="Productratings" Relationship="HakeemhikmatAppModel.FK_Productrating_Product" FromRole="Product" ToRole="Productrating" />
-        </EntityType>
-        <Association Name="FK_Product_Nuskha">
-          <End Type="HakeemhikmatAppModel.Nuskha" Role="Nuskha" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Product" Role="Product" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Nuskha">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Product">
-              <PropertyRef Name="nuskha_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Order_Det__produ__5535A963">
-          <End Type="HakeemhikmatAppModel.Product" Role="Product" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Order_Detail" Role="Order_Detail" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Product">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Order_Detail">
-              <PropertyRef Name="product_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Product__hakeem___5165187F">
-          <End Type="HakeemhikmatAppModel.User" Role="User" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Product" Role="Product" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="User">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Product">
-              <PropertyRef Name="hakeem_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Product_D__produ__5AEE82B9">
-          <End Type="HakeemhikmatAppModel.Product" Role="Product" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Product_Disease" Role="Product_Disease" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Product">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Product_Disease">
-              <PropertyRef Name="product_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__ProductIm__produ__5441852A">
-          <End Type="HakeemhikmatAppModel.Product" Role="Product" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.ProductImage" Role="ProductImage" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Product">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="ProductImage">
-              <PropertyRef Name="product_id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Productrating_Product">
-          <End Type="HakeemhikmatAppModel.Product" Role="Product" Multiplicity="0..1" />
-          <End Type="HakeemhikmatAppModel.Productrating" Role="Productrating" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Product">
-              <PropertyRef Name="id" />
-            </Principal>
-            <Dependent Role="Productrating">
-              <PropertyRef Name="productid" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="HakeemhikmatAppModelStoreContainer" CdmEntityContainer="HakeemhikmatAppEntities3">
+        <EntityContainerMapping StorageEntityContainer="HakeemhikmatAppModelStoreContainer" CdmEntityContainer="HakeemhikmatAppEntities4">
           <EntitySetMapping Name="Diseases">
             <EntityTypeMapping TypeName="HakeemhikmatAppModel.Disease">
               <MappingFragment StoreEntitySet="Disease">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="decription" ColumnName="decription" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DiseaseRecs">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.DiseaseRec">
+              <MappingFragment StoreEntitySet="DiseaseRec">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="diseaseid" ColumnName="diseaseid" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1055,12 +1611,53 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Hakeem_AverageRate">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Hakeem_AverageRate">
+              <MappingFragment StoreEntitySet="Hakeem_AverageRate">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="hakeem_id" ColumnName="hakeem_id" />
+                <ScalarProperty Name="AverageRating" ColumnName="AverageRating" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Hakeemrates">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Hakeemrate">
+              <MappingFragment StoreEntitySet="Hakeemrate">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="hakeem_id" ColumnName="hakeem_id" />
+                <ScalarProperty Name="rating" ColumnName="rating" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Ingredients">
             <EntityTypeMapping TypeName="HakeemhikmatAppModel.Ingredient">
               <MappingFragment StoreEntitySet="Ingredient">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="Publicity" ColumnName="Publicity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Ingredient_Rating">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Ingredient_Rating">
+              <MappingFragment StoreEntitySet="Ingredient_Rating">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nuskha_id" ColumnName="nuskha_id" />
+                <ScalarProperty Name="ingredient_id" ColumnName="ingredient_id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="Rating" ColumnName="Rating" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Nuskhas">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Nuskha">
+              <MappingFragment StoreEntitySet="Nuskha">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="hakeem_id" ColumnName="hakeem_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="publicity" ColumnName="publicity" />
+                <ScalarProperty Name="perhaiz_id" ColumnName="perhaiz_id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1081,13 +1678,13 @@
                 <ScalarProperty Name="ingredient_id" ColumnName="ingredient_id" />
                 <ScalarProperty Name="quanity" ColumnName="quanity" />
                 <ScalarProperty Name="unit" ColumnName="unit" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="NuskhaSteps">
             <EntityTypeMapping TypeName="HakeemhikmatAppModel.NuskhaStep">
               <MappingFragment StoreEntitySet="NuskhaSteps">
-                <ScalarProperty Name="usage" ColumnName="usage" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="steps" ColumnName="steps" />
                 <ScalarProperty Name="nuskha_id" ColumnName="nuskha_id" />
@@ -1124,6 +1721,36 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Perhaizs">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Perhaiz">
+              <MappingFragment StoreEntitySet="Perhaiz">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Perhaiz1" ColumnName="Perhaiz" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="perhaizNuskhas">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.perhaizNuskha">
+              <MappingFragment StoreEntitySet="perhaizNuskha">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="perhaiz_id" ColumnName="perhaiz_id" />
+                <ScalarProperty Name="nuskha_id" ColumnName="nuskha_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Product">
+              <MappingFragment StoreEntitySet="Product">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="hakeem_id" ColumnName="hakeem_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="gender" ColumnName="gender" />
+                <ScalarProperty Name="nuskha_id" ColumnName="nuskha_id" />
+                <ScalarProperty Name="image" ColumnName="image" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Product_Disease">
             <EntityTypeMapping TypeName="HakeemhikmatAppModel.Product_Disease">
               <MappingFragment StoreEntitySet="Product_Disease">
@@ -1142,6 +1769,16 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Productratings">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Productrating">
+              <MappingFragment StoreEntitySet="Productrating">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="rating" ColumnName="rating" />
+                <ScalarProperty Name="productid" ColumnName="productid" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Rates">
             <EntityTypeMapping TypeName="HakeemhikmatAppModel.Rate">
               <MappingFragment StoreEntitySet="Rate">
@@ -1153,6 +1790,26 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usages">
+            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Usage">
+              <MappingFragment StoreEntitySet="Usages">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="usages" ColumnName="usages" />
+                <ScalarProperty Name="nushkha_id" ColumnName="nushkha_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Users">
             <EntityTypeMapping TypeName="HakeemhikmatAppModel.User">
               <MappingFragment StoreEntitySet="Users">
@@ -1161,48 +1818,7 @@
                 <ScalarProperty Name="email" ColumnName="email" />
                 <ScalarProperty Name="password" ColumnName="password" />
                 <ScalarProperty Name="rol" ColumnName="rol" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Productratings">
-            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Productrating">
-              <MappingFragment StoreEntitySet="Productrating">
-                <ScalarProperty Name="userid" ColumnName="userid" />
-                <ScalarProperty Name="productid" ColumnName="productid" />
-                <ScalarProperty Name="rating" ColumnName="rating" />
-                <ScalarProperty Name="id" ColumnName="id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Usages">
-            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Usage">
-              <MappingFragment StoreEntitySet="Usages">
-                <ScalarProperty Name="nushkha_id" ColumnName="nushkha_id" />
-                <ScalarProperty Name="usages" ColumnName="usages" />
-                <ScalarProperty Name="id" ColumnName="id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Nuskhas">
-            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Nuskha">
-              <MappingFragment StoreEntitySet="Nuskha">
-                <ScalarProperty Name="publicity" ColumnName="publicity" />
-                <ScalarProperty Name="name" ColumnName="name" />
-                <ScalarProperty Name="hakeem_id" ColumnName="hakeem_id" />
-                <ScalarProperty Name="id" ColumnName="id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Products">
-            <EntityTypeMapping TypeName="HakeemhikmatAppModel.Product">
-              <MappingFragment StoreEntitySet="Product">
-                <ScalarProperty Name="image" ColumnName="image" />
-                <ScalarProperty Name="nuskha_id" ColumnName="nuskha_id" />
-                <ScalarProperty Name="gender" ColumnName="gender" />
-                <ScalarProperty Name="price" ColumnName="price" />
-                <ScalarProperty Name="name" ColumnName="name" />
-                <ScalarProperty Name="hakeem_id" ColumnName="hakeem_id" />
-                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Diseases" ColumnName="Diseases" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

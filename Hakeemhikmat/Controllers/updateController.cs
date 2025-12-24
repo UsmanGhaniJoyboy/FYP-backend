@@ -13,7 +13,7 @@ namespace Hakeemhikmat.Controllers
     [EnableCors(origins: "*", headers: "*", methods: "*")]
     public class updateController : ApiController
     {
-        HakeemhikmatAppEntities3 db = new HakeemhikmatAppEntities3();
+        HakeemhikmatAppEntities4 db = new HakeemhikmatAppEntities4();
 
         [HttpPost]
         public HttpResponseMessage updateProductprice(string name, int price)

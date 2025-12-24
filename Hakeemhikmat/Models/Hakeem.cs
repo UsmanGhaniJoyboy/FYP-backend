@@ -14,10 +14,18 @@ namespace Hakeemhikmat.Models
     
     public partial class Hakeem
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Hakeem()
+        {
+            this.Hakeemrates = new HashSet<Hakeemrate>();
+        }
+    
         public int id { get; set; }
         public Nullable<int> hakeem_id { get; set; }
         public string Experiences { get; set; }
     
         public virtual User User { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Hakeemrate> Hakeemrates { get; set; }
     }
 }

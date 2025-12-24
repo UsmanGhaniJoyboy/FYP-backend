@@ -17,7 +17,6 @@ namespace Hakeemhikmat.Models
         public int id { get; set; }
         public string steps { get; set; }
         public Nullable<int> nuskha_id { get; set; }
-        public string usage { get; set; }
     
         public virtual Nuskha Nuskha { get; set; }
     }
